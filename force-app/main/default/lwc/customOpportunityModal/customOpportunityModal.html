@@ -1,0 +1,102 @@
+<template>
+    <template if:true={isModalOpen}>
+        <!-- Modal Container (No Dark Background) -->
+        <section role="dialog" class="slds-modal slds-fade-in-open">
+            <div class="slds-modal__container slds-modal_large">
+                <!-- Large Modal for Better UI -->
+
+                <!-- Modal Header -->
+                <header class="slds-modal__header">
+                    <lightning-button-icon icon-name="utility:close"
+                        alternative-text="Close"
+                        variant="bare-inverse"
+                        class="slds-modal__close"
+                        onclick={closeModal}>
+                    </lightning-button-icon>
+                    <h2 class="slds-text-heading_medium">{modalTitle}</h2>
+                </header>
+
+                <!-- Modal Body -->
+                <div class="slds-modal__content slds-p-around_medium">
+
+                    <!-- Step 1: Opportunity Creation -->
+                    <template if:true={isStepOne}>
+                        <lightning-record-edit-form
+                            object-api-name="Opportunity"
+                            onsuccess={handleNext}>
+
+                            <lightning-messages></lightning-messages>
+
+                            <lightning-input-field
+                                field-name="Name"></lightning-input-field>
+                            <lightning-input-field
+                                field-name="StageName"></lightning-input-field>
+                            <lightning-input-field
+                                field-name="CloseDate"></lightning-input-field>
+
+                            <div
+                                class="slds-m-top_medium slds-align_absolute-center">
+                                <lightning-button type="submit" label="Next"
+                                    variant="brand"></lightning-button>
+                            </div>
+
+                        </lightning-record-edit-form>
+                    </template>
+
+                    <!-- Step 2: Select Unit -->
+                    <template if:true={isStepTwo}>
+                        <lightning-combobox
+                            name="unit"
+                            label="Select Unit"
+                            options={unitOptions}
+                            value={selectedUnit}
+                            onchange={handleUnitChange}>
+                        </lightning-combobox>
+                        <div class="slds-grid slds-wrap">
+                            <div class="slds-col slds-size_1-of-2">
+                                <lightning-button variant="brand"
+                                    label="Back"
+                                    title="Primary action with lighter look"
+                                    onclick={handleBackFromStepTwo}></lightning-button>
+                            </div>
+                            <div class="slds-col slds-size_1-of-2">
+                                <lightning-button variant="brand"
+                                    label="Save"
+                                    title="Primary action with lighter look"
+                                    onclick={updateOpportunity}>
+                                </lightning-button>
+                            </div>
+                        </div>
+                    </template>
+
+                    <!-- <template if:true={isStepThree}>
+                    <div
+                        class="slds-m-top_medium slds-align_absolute-center">
+                        <lightning-textarea name="input6"
+                            label={selectedUnitSize}
+                            onchange={userSelectedSize}>
+                        </lightning-textarea>
+                    </div>
+                    <div
+                        class="slds-m-top_medium slds-align_absolute-center">
+                        <div class="slds-col slds-size_1-of-2">
+                            <lightning-button type="submit" label="Back"
+                                onclick={handleBackFromStepThree}
+                                variant="brand">
+                            </lightning-button>
+                        </div>
+                        <div class="slds-col slds-size_1-of-2">
+                            <lightning-button variant="brand"
+                                label="Split and Save"
+                                title="Primary action with lighter look"
+                                onclick={handleNextFromStepThree}>
+                            </lightning-button>
+                        </div>
+                    </div>
+                     </template> -->
+                </div>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </template>
+</template>

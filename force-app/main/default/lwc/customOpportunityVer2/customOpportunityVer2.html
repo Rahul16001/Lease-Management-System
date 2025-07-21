@@ -1,0 +1,108 @@
+<template>
+    <lightning-card class="slds-card_boundary">
+
+        <!--This template is for taking basic opportunity details-->
+        <template if:true={isStepOne}>
+            <div
+                class="slds-grid slds-grid_vertical-align-center slds-grid_align-center slds-m-around_large">
+                <div class="slds-box slds-theme_default slds-p-around_large"
+                    style="width: 600px;">
+                    <div class="slds-grid slds-grid_vertical slds-gutters">
+                        <!-- Column 1 -->
+                        <div class="slds-col">
+                            <!-- selecting opp name -->
+                            <lightning-input type="text"
+                                label="Enter Opportunity Name"
+                                data-id="oppNameInput"
+                                onchange={handleFieldChanges}>></lightning-input>
+
+                            <!-- selecting accounts -->
+                            <lightning-combobox
+                                label="Select an Account"
+                                data-id="accountPicklist"
+                                placeholder="Please select an account"
+                                options={accountOptions}
+                                value={selectedAccount}
+                                onchange={handleFieldChanges}>
+                            </lightning-combobox>
+
+                            <!-- selecting stage -->
+                            <lightning-combobox
+                                label="Select an stage"
+                                data-id="stagePicklist"
+                                placeholder="Please select an Stage"
+                                value={selectedStage}
+                                options={stageOptions}
+                                onchange={handleFieldChanges}>
+                            </lightning-combobox>
+
+                            <!-- selecting lease start date -->
+                            <lightning-input
+                                type="date"
+                                data-id="leaseStartDate"
+                                label="Select Lease Start Date"
+                                value={selectedLeaseStartDate}
+                                onchange={handleFieldChanges}>>
+                            </lightning-input>
+
+                            <!-- selecting lease end date -->
+                            <lightning-input
+                                type="date"
+                                data-id="leaseEndDate"
+                                label="Select Lease End Date"
+                                value={selectedLeaseEndDate}
+                                onchange={handleFieldChanges}>>
+                            </lightning-input>
+
+                            <!-- selecting units -->
+                            <lightning-combobox
+                                label="Select an Unit"
+                                data-id="unitPicklist"
+                                placeholder="Please select an Unit"
+                                value={selectedUnit}
+                                options={unitOptions}
+                                onchange={handleFieldChanges}>>
+                            </lightning-combobox>
+                        </div>
+
+                    </div>
+                    <div
+                        class="slds-m-top_large slds-grid slds-gutters slds-grid_align-center">
+                        <div class="slds-col">
+                            <lightning-button variant="neutral"
+                                label="Split Unit"
+                                onclick={handleSplit}></lightning-button>
+                        </div>
+                        <div class="slds-col">
+                            <lightning-button variant="brand-outline"
+                                label="Merge Unit"
+                                onclick={handleMerge}></lightning-button>
+                        </div>
+                        <div class="slds-col">
+                            <lightning-button variant="brand" label="Save"
+                                onclick={handleSave}></lightning-button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </template>
+
+        <!--split unit screen flow-->
+        <template if:true={isSplitStep}>
+            <lightning-flow
+                flow-api-name="Unit_Separate"
+                flow-input-variables={flowInputs}
+                onstatuschange={handleFlowChange}>
+            </lightning-flow>
+        </template>
+
+        <!--merge unit screen flow-->
+        <template if:true={isMergeStep}>
+            <lightning-flow
+                flow-api-name="Unit_Merge_Flow"
+                onstatuschange={handleFlowChange}>
+            </lightning-flow>
+        </template>
+
+    </lightning-card>
+</template>
